@@ -511,6 +511,46 @@ thead .r-name{z-index:2;background:var(--bg-2)}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+/* Staff sign-in, team, settings */
+.stabs[hidden],.pay[hidden]{display:none}
+.preview.is-off{display:none}
+.notice{margin:18px 0 0;padding:12px 16px;border:1px solid rgba(245,217,164,.45);border-radius:12px;background:rgba(228,182,108,.1);color:var(--gold-2);font-size:14.5px}
+.notice a{color:var(--gold-2)}
+.login-card{max-width:420px;margin:48px auto;padding:26px;border:1px solid var(--line-2);border-radius:20px;background:var(--panel)}
+.login-card h2{margin:0 0 6px;font-family:var(--serif);font-weight:500;font-size:2rem;line-height:1.1}
+.login-card form{margin-top:18px}
+.team-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.team-list li{display:grid;grid-template-columns:auto minmax(120px,1.1fr) minmax(0,2fr) auto auto;align-items:center;gap:10px 16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.tm-main{display:grid;gap:2px}
+.tm-main span{color:var(--mist);font-size:13.5px}
+.tm-tables{display:flex;flex-wrap:wrap;gap:6px}
+.tag{display:inline-block;padding:3px 9px;border:1px solid var(--line-2);border-radius:999px;font-size:12.5px;font-variant-numeric:tabular-nums}
+.tm-pin{font-size:13px;white-space:nowrap}
+.tm-act{display:flex;flex-wrap:wrap;gap:8px}
+@media (max-width:760px){.team-list li{grid-template-columns:auto 1fr auto}.tm-tables{grid-column:2/-1}.tm-pin{grid-column:2}.tm-act{grid-column:1/-1}}
+.former{margin-top:22px}
+.former summary{cursor:pointer;color:var(--mist);margin-bottom:8px}
+.tchips{display:flex;flex-wrap:wrap;gap:8px}
+.chip[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.chip[aria-pressed="true"] small{color:#4A3612}
+.chip-r{display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border:1px solid var(--line-2);border-radius:12px;font-size:14.5px;cursor:pointer}
+.chip-r:has(input:checked){border-color:var(--gold);background:rgba(228,182,108,.1)}
+.lbl{font-size:14px;color:var(--mist)}
+.pin-big{margin:8px 0 12px;font-size:3.2rem;letter-spacing:.32em;font-weight:600;color:var(--gold-2);text-align:center}
+.set-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-bottom:40px}
+.set-card{padding:20px 22px;border:1px solid var(--line);border-radius:18px;background:var(--bg-2)}
+.set-card h3{margin:0 0 10px;font-size:1.05rem;font-weight:600}
+.set-card .fine{margin-top:8px}
+.set-now{margin:0}
+.mgr-list{list-style:none;margin:0 0 12px;padding:0;border-top:1px solid var(--line)}
+.mgr-list li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.mgr-list li > div:first-child{display:grid;gap:2px;min-width:0}
+.mgr-list span{color:var(--mist);font-size:13px;overflow-wrap:anywhere}
+.tl-bar--walkin{border-left-color:var(--mist);background:rgba(158,166,194,.13)}
+.tl-bar--test{border-left-style:dashed;background:repeating-linear-gradient(45deg,rgba(228,182,108,.08) 0 6px,rgba(228,182,108,.18) 6px 12px)}
+.tl-key .k-test{border-left-style:dashed;background:rgba(228,182,108,.12)}
+.detail a{color:var(--gold-2)}
 </style>
 </head>
 <body>
@@ -670,16 +710,16 @@ thead .r-name{z-index:2;background:var(--bg-2)}
             <div class="sum-row"><span data-i18n="sum.table">Table</span><span id="sumTable"></span></div>
             <div class="sum-row"><span data-i18n="sum.when">When</span><span id="sumWhen"></span></div>
             <div class="sum-row"><span data-i18n="sum.guests">Guests</span><span id="sumGuests"></span></div>
-            <div class="sum-row sum-total"><span data-i18n="sum.dep">Deposit today</span><span id="sumDep"></span></div>
+            <div class="sum-row sum-total"><span id="sumDepL">Deposit today</span><span id="sumDep"></span></div>
             <p class="sum-note" id="sumNote"></p>
           </div>
-          <div class="pay" role="radiogroup" aria-label="Pay with">
+          <div class="pay" id="payOpts" role="radiogroup" aria-label="Pay with">
             <label class="pay-opt"><input type="radio" name="pay" value="card" checked><span class="pay-t" data-i18n="pay.card">Card</span><span class="pay-d">Visa, Mastercard, JCB, Amex, UnionPay</span></label>
             <label class="pay-opt"><input type="radio" name="pay" value="promptpay"><span class="pay-t" data-i18n="pay.pp">PromptPay QR</span><span class="pay-d" data-i18n="pay.ppd">Scan with any Thai banking app</span></label>
           </div>
           <button class="btn btn--primary btn--block" type="submit" id="payBtn">Pay deposit</button>
           <p class="form-msg" id="formMsg" role="alert"></p>
-          <p class="fine" data-i18n="pay.fine">Your deposit comes off the bill on the night. Cancel at least 24 hours ahead for a full refund. Payments are handled securely by Stripe and go straight to RISE.</p>
+          <p class="fine" id="payFine">Your deposit comes off the bill on the night. Cancel at least 24 hours ahead for a full refund. Payments are handled securely by Stripe and go straight to RISE.</p>
         </div>
       </form>
     </div>
@@ -746,6 +786,8 @@ thead .r-name{z-index:2;background:var(--bg-2)}
       <a href="#staff-rota" data-tab="rota" aria-selected="false" data-i18n="st.rota">Rota</a>
       <a href="#staff-clock" data-tab="clock" aria-selected="false" data-i18n="st.clock">Clock in</a>
       <a href="#staff-hours" data-tab="hours" aria-selected="false" data-i18n="st.hours">Hours</a>
+      <a href="#staff-team" data-tab="team" aria-selected="false" data-i18n="st.team">Team</a>
+      <a href="#staff-settings" data-tab="settings" aria-selected="false" data-i18n="st.set">Settings</a>
     </nav>
     <div class="nav-r">
       <div class="lang" role="group" aria-label="Language">
@@ -755,24 +797,25 @@ thead .r-name{z-index:2;background:var(--bg-2)}
       <a class="btn btn--small" href="#top" data-i18n="sv.back">Back to website</a>
     </div>
   </div>
-  <div class="wrap" id="tab-bookings">
+  <div class="wrap" id="tab-bookings" hidden>
     <div class="tool-bar"><h2 data-i18n="sv.title">Bookings</h2>
       <div class="daynav">
         <button type="button" id="sPrev" aria-label="Previous day">&lsaquo;</button>
         <strong id="sDay"></strong>
         <button type="button" id="sNext" aria-label="Next day">&rsaquo;</button>
       </div>
+      <div class="tool-actions"><button type="button" class="btn btn--primary btn--small" id="sAdd" data-i18n="sv.add">Add booking</button></div>
     </div>
     <div class="stats" id="stats"></div>
     <h2 data-i18n="sv.tl">Tables through the night</h2>
     <div class="tl-scroll"><div class="tl" id="timeline"></div></div>
-    <ul class="tl-key"><li><i></i><span data-i18n="sv.kon">Booked online, deposit paid</span></li><li><i class="k-phone"></i><span data-i18n="sv.kph">Phone or walk-in hold, no deposit</span></li></ul>
+    <ul class="tl-key"><li><i></i><span data-i18n="sv.kon">Booked online</span></li><li><i class="k-phone"></i><span data-i18n="sv.kph">Phone or walk-in</span></li><li><i class="k-test"></i><span data-i18n="sv.ktest">Test booking (preview)</span></li></ul>
     <div class="detail" id="detail" hidden></div>
     <div class="floor">
       <div class="plan-card">
         <div class="floor-ctrl">
           <label for="sTime" data-i18n="sv.floorat">Floor at</label>
-          <input type="range" id="sTime" min="1020" max="1410" step="30" value="1170">
+          <input type="range" id="sTime" min="960" max="1440" step="30" value="1170">
           <output id="sTimeOut" for="sTime">19:30</output>
         </div>
         <ul class="legend"><li><i class="lg-occ"></i><span data-i18n="sv.seated">Seated</span></li><li><i></i><span data-i18n="sv.empty">Empty</span></li></ul>
@@ -784,15 +827,18 @@ thead .r-name{z-index:2;background:var(--bg-2)}
         <ul class="seated" id="seated"></ul>
       </div>
     </div>
-    <p class="fine" style="margin-top:32px" data-i18n="sv.fine">This view uses sample bookings. In the live version it sits behind a staff login and fills with real bookings as they come in.</p>
+    <p class="fine" style="margin-top:32px" data-i18n="sv.fine">Online bookings appear here as soon as they are made. Bookings you add here hold the table on the website too.</p>
   </div>
   <div class="wrap" id="tab-rota" hidden></div>
   <div class="wrap" id="tab-clock" hidden></div>
   <div class="wrap" id="tab-hours" hidden></div>
+  <div class="wrap" id="tab-team" hidden></div>
+  <div class="wrap" id="tab-settings" hidden></div>
+  <div class="wrap" id="tab-login" hidden></div>
 </section>
 
 <aside class="preview" id="preview" aria-label="Preview notice">
-  <p><strong data-i18n="pv.t">Preview.</strong> <span class="pv-long" data-i18n="pv.long">The table layout is a sample until confirmed.</span> <span data-i18n="pv.pay">Payments run in demo mode.</span> <a href="#staff" data-i18n="pv.staff">Open staff view</a></p>
+  <p><strong data-i18n="pv.t">Preview.</strong> <span class="pv-long" data-i18n="pv.long">The table layout is a sample until confirmed.</span> <span data-i18n="pv.pay">Online booking is in preview, so bookings are saved as tests.</span> <a href="#staff" data-i18n="pv.staff">Staff sign-in</a></p>
   <button type="button" id="previewX" aria-label="Hide preview notice">&times;</button>
 </aside>
 
@@ -803,6 +849,7 @@ thead .r-name{z-index:2;background:var(--bg-2)}
   </div>
 </div>
 
+<script src="api.js"></script>
 <script>
 (() => {
   'use strict';
@@ -838,6 +885,53 @@ thead .r-name{z-index:2;background:var(--bg-2)}
      ========================================================= */
   const T = {
     en: {
+      eSave: 'Couldn\'t save. Try again.',
+      eNameReq: 'Add a name.',
+      eTaken: 'That table was just booked. Pick another.',
+      added: 'Booking added',
+      addBtn: 'Save booking',
+      noFree: 'No table is free for {g} at {t}.',
+      srcWalk: 'Walk-in',
+      srcPhone: 'Phone',
+      fSource: 'How they booked',
+      fTable: 'Table',
+      fGuests: 'Guests',
+      fTime: 'Time',
+      addP: '{d}. Phone and walk-in bookings hold the table on the website too.',
+      addT: 'Add a booking',
+      svErr: 'Couldn\'t load bookings. Check the connection and try again.',
+      svLoading: 'Loading bookings…',
+      cancelled: 'Booking cancelled',
+      keep: 'Keep it',
+      cancelYes: 'Cancel booking',
+      cancelP: 'The table becomes free on the website straight away.',
+      cancelT: 'Cancel {name}\'s booking?',
+      dCancel: 'Cancel booking',
+      dNoDep: 'None (deposits not live yet)',
+      dTest: 'Test booking, nothing paid',
+      dCoverOff: '{n} (not on the rota)',
+      dCover: 'Looked after by',
+      dGuest: 'Guest, online',
+      dBy: 'Booked by',
+      dNotes: 'Notes',
+      dEmail: 'Email',
+      eTimeGone: 'That time has just passed. Pick another time.',
+      eBusy: 'Lots of bookings are coming in. Try again in a few minutes, or call us.',
+      eLimit: 'This number already has 3 bookings that day. Call us if you need more.',
+      eClosed: 'Online booking is paused. Call us on 092 070 0006 to book.',
+      eOffline: 'We couldn\'t reach the booking system. Try again, or call us on 092 070 0006.',
+      doneReqP: 'See you on {d} at {t}. Show your booking reference when you arrive. Need to change or cancel? Call us on 092 070 0006.',
+      doneTestP: 'Online booking is still in preview, so this was a test and no table is held yet. To book for real, call us on 092 070 0006.',
+      doneTest: 'Test booking saved',
+      fineReq: 'Your table is held for you. Need to change or cancel? Call us on 092 070 0006.',
+      noteNoDep: 'No deposit is needed for now. Online deposits start soon.',
+      depNone: 'None for now',
+      booking: 'Booking…',
+      bookBtn: 'Book table',
+      'sv.ktest': 'Test booking (preview)',
+      'sv.add': 'Add booking',
+      'st.set': 'Settings',
+      'st.team': 'Team',
       'f.open': 'Open',
       'f.openv': 'Every night, 16:00 until late (00:30)',
       'v.call': 'Call 092 070 0006',
@@ -877,9 +971,9 @@ thead .r-name{z-index:2;background:var(--bg-2)}
       'v.contact': 'Get in touch', 'v.contactp': 'Call us for bookings, groups over 14 or private hire, or message us on Instagram.',
       'v.hours': 'Opening hours', today: 'Today', hoursNote: 'Open until late, 00:30 every night. Last table bookings 21:30. Sunset today at {t}, so book from 17:00 for the best view.',
       'foot.from': 'Rooftop bar and restaurant, Central Pattaya, Beach Road. From the team behind Beer Hubb.', 'foot.staff': 'Staff', 'foot.by': 'Site by',
-      'pv.t': 'Preview.', 'pv.long': 'The table layout is a sample until confirmed.', 'pv.pay': 'Payments run in demo mode.', 'pv.staff': 'Open staff view',
-      'sv.title': 'Bookings', 'sv.staff': 'Staff', 'st.book': 'Bookings', 'st.rota': 'Rota', 'st.clock': 'Clock in', 'st.hours': 'Hours', 'sv.back': 'Back to website', 'sv.tl': 'Tables through the night', 'sv.kon': 'Booked online, deposit paid', 'sv.kph': 'Phone or walk-in hold, no deposit',
-      'sv.floorat': 'Floor at', 'sv.seated': 'Seated', 'sv.empty': 'Empty', 'sv.fine': 'This view uses sample bookings. In the live version it sits behind a staff login and fills with real bookings as they come in.',
+      'pv.t': 'Preview.', 'pv.long': 'The table layout is a sample until confirmed.', 'pv.pay': 'Online booking is in preview, so bookings are saved as tests.', 'pv.staff': 'Staff sign-in',
+      'sv.title': 'Bookings', 'sv.staff': 'Staff', 'st.book': 'Bookings', 'st.rota': 'Rota', 'st.clock': 'Clock in', 'st.hours': 'Hours', 'sv.back': 'Back to website', 'sv.tl': 'Tables through the night', 'sv.kon': 'Booked online', 'sv.kph': 'Phone or walk-in',
+      'sv.floorat': 'Floor at', 'sv.seated': 'Seated', 'sv.empty': 'Empty', 'sv.fine': 'Online bookings appear here as soon as they are made. Bookings you add here hold the table on the website too.',
       tomorrow: 'Tomorrow', passed: 'Passed', full: 'Full', nfree: '{n} free',
       guests: g => g + (g === 1 ? ' guest' : ' guests'), seats: n => n + ' seats',
       kind: { round: 'Sea-view table', square: 'Deck table', booth: 'Lounge sofa', lounge: 'Round lounge table', long: 'Long table' },
@@ -905,6 +999,53 @@ thead .r-name{z-index:2;background:var(--bg-2)}
       hrs: '16:00 to 00:30', place: 'Pattaya',
     },
     th: {
+      eSave: 'บันทึกไม่สำเร็จ ลองอีกครั้ง',
+      eNameReq: 'กรุณาใส่ชื่อ',
+      eTaken: 'โต๊ะนี้เพิ่งถูกจอง กรุณาเลือกโต๊ะอื่น',
+      added: 'เพิ่มการจองแล้ว',
+      addBtn: 'บันทึกการจอง',
+      noFree: 'ไม่มีโต๊ะว่างสำหรับ {g} เวลา {t}',
+      srcWalk: 'วอล์กอิน',
+      srcPhone: 'โทรศัพท์',
+      fSource: 'ช่องทางการจอง',
+      fTable: 'โต๊ะ',
+      fGuests: 'จำนวนท่าน',
+      fTime: 'เวลา',
+      addP: '{d} การจองทางโทรศัพท์และวอล์กอินจะกันโต๊ะบนเว็บไซต์ด้วย',
+      addT: 'เพิ่มการจอง',
+      svErr: 'โหลดข้อมูลการจองไม่ได้ กรุณาตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง',
+      svLoading: 'กำลังโหลดการจอง…',
+      cancelled: 'ยกเลิกการจองแล้ว',
+      keep: 'ไม่ยกเลิก',
+      cancelYes: 'ยกเลิกการจอง',
+      cancelP: 'โต๊ะจะว่างบนเว็บไซต์ทันที',
+      cancelT: 'ยกเลิกการจองของ {name}?',
+      dCancel: 'ยกเลิกการจอง',
+      dNoDep: 'ไม่มี (ยังไม่เปิดระบบมัดจำ)',
+      dTest: 'การจองทดสอบ ยังไม่มีการชำระเงิน',
+      dCoverOff: '{n} (ไม่มีกะ)',
+      dCover: 'พนักงานดูแล',
+      dGuest: 'ลูกค้า จองออนไลน์',
+      dBy: 'จองโดย',
+      dNotes: 'หมายเหตุ',
+      dEmail: 'อีเมล',
+      eTimeGone: 'เวลานี้เพิ่งผ่านไป กรุณาเลือกเวลาอื่น',
+      eBusy: 'ขณะนี้มีการจองเข้ามาจำนวนมาก ลองใหม่ในอีกไม่กี่นาที หรือโทรหาเรา',
+      eLimit: 'เบอร์นี้มีการจอง 3 รายการในวันนั้นแล้ว หากต้องการเพิ่ม กรุณาโทรหาเรา',
+      eClosed: 'ระบบจองออนไลน์ปิดชั่วคราว โทร 092 070 0006 เพื่อจองโต๊ะ',
+      eOffline: 'ไม่สามารถเชื่อมต่อระบบจองได้ ลองอีกครั้ง หรือโทร 092 070 0006',
+      doneReqP: 'แล้วพบกัน {d} เวลา {t} น. กรุณาแสดงหมายเลขการจองเมื่อมาถึง หากต้องการเปลี่ยนแปลงหรือยกเลิก โทร 092 070 0006',
+      doneTestP: 'ระบบจองออนไลน์ยังอยู่ในช่วงทดลอง การจองนี้จึงเป็นการทดสอบและยังไม่ได้กันโต๊ะจริง หากต้องการจองจริง โทร 092 070 0006',
+      doneTest: 'บันทึกการจองทดสอบแล้ว',
+      fineReq: 'เรากันโต๊ะไว้ให้คุณแล้ว หากต้องการเปลี่ยนแปลงหรือยกเลิก โทร 092 070 0006',
+      noteNoDep: 'ตอนนี้ยังไม่ต้องชำระมัดจำ ระบบมัดจำออนไลน์จะเปิดเร็ว ๆ นี้',
+      depNone: 'ยังไม่ต้องมัดจำ',
+      booking: 'กำลังจอง…',
+      bookBtn: 'จองโต๊ะ',
+      'sv.ktest': 'การจองทดสอบ (ช่วงทดลอง)',
+      'sv.add': 'เพิ่มการจอง',
+      'st.set': 'ตั้งค่า',
+      'st.team': 'ทีมงาน',
       'f.open': 'เวลาเปิด',
       'f.openv': 'ทุกคืน 16:00 น. ถึงดึก (00:30 น.)',
       'v.call': 'โทร 092 070 0006',
@@ -944,9 +1085,9 @@ thead .r-name{z-index:2;background:var(--bg-2)}
       'v.contact': 'ติดต่อเรา', 'v.contactp': 'โทรหาเราเพื่อจองโต๊ะ กลุ่มเกิน 14 ท่าน หรือจัดงานส่วนตัว หรือทักเราทาง Instagram',
       'v.hours': 'เวลาเปิดทำการ', today: 'วันนี้', hoursNote: 'เปิดถึงดึก 00:30 น. ทุกคืน รับจองโต๊ะรอบสุดท้าย 21:30 น. วันนี้พระอาทิตย์ตกเวลา {t} น. จองตั้งแต่ 17:00 น. เพื่อชมวิวที่สวยที่สุด',
       'foot.from': 'รูฟท็อปบาร์และร้านอาหาร เซ็นทรัล พัทยา ถนนเลียบชายหาด จากทีมงานเบียร์ ฮับ', 'foot.staff': 'สำหรับพนักงาน', 'foot.by': 'เว็บไซต์โดย',
-      'pv.t': 'ตัวอย่าง', 'pv.long': 'ผังโต๊ะเป็นข้อมูลตัวอย่างจนกว่าจะยืนยัน', 'pv.pay': 'การชำระเงินอยู่ในโหมดทดลอง', 'pv.staff': 'ดูหน้าพนักงาน',
-      'sv.title': 'การจอง', 'sv.staff': 'พนักงาน', 'st.book': 'การจอง', 'st.rota': 'ตารางกะ', 'st.clock': 'ลงเวลา', 'st.hours': 'ชั่วโมงงาน', 'sv.back': 'กลับหน้าเว็บไซต์', 'sv.tl': 'ตารางโต๊ะทั้งคืน', 'sv.kon': 'จองออนไลน์ ชำระมัดจำแล้ว', 'sv.kph': 'จองทางโทรศัพท์หรือวอล์กอิน ไม่มีมัดจำ',
-      'sv.floorat': 'ผังร้านเวลา', 'sv.seated': 'มีลูกค้า', 'sv.empty': 'ว่าง', 'sv.fine': 'หน้านี้ใช้ข้อมูลการจองตัวอย่าง ในเวอร์ชันจริงจะต้องล็อกอินสำหรับพนักงาน และแสดงการจองจริงทันทีที่มีเข้ามา',
+      'pv.t': 'ตัวอย่าง', 'pv.long': 'ผังโต๊ะเป็นข้อมูลตัวอย่างจนกว่าจะยืนยัน', 'pv.pay': 'ระบบจองออนไลน์อยู่ในช่วงทดลอง การจองจะบันทึกเป็นการทดสอบ', 'pv.staff': 'เข้าสู่ระบบพนักงาน',
+      'sv.title': 'การจอง', 'sv.staff': 'พนักงาน', 'st.book': 'การจอง', 'st.rota': 'ตารางกะ', 'st.clock': 'ลงเวลา', 'st.hours': 'ชั่วโมงงาน', 'sv.back': 'กลับหน้าเว็บไซต์', 'sv.tl': 'ตารางโต๊ะทั้งคืน', 'sv.kon': 'จองออนไลน์', 'sv.kph': 'จองทางโทรศัพท์หรือวอล์กอิน',
+      'sv.floorat': 'ผังร้านเวลา', 'sv.seated': 'มีลูกค้า', 'sv.empty': 'ว่าง', 'sv.fine': 'การจองออนไลน์จะแสดงที่นี่ทันที การจองที่เพิ่มจากหน้านี้จะกันโต๊ะบนเว็บไซต์ด้วย',
       tomorrow: 'พรุ่งนี้', passed: 'เลยเวลา', full: 'เต็ม', nfree: 'ว่าง {n}',
       guests: g => g + ' ท่าน', seats: n => n + ' ที่นั่ง',
       kind: { round: 'โต๊ะริมวิวทะเล', square: 'โต๊ะบนดาดฟ้า', booth: 'โซฟาเลานจ์', lounge: 'โต๊ะเลานจ์ทรงกลม', long: 'โต๊ะยาว' },
@@ -1052,31 +1193,31 @@ thead .r-name{z-index:2;background:var(--bg-2)}
   })();
 
   /* =========================================================
-     Sample bookings (stand-in for the live database)
+     Live availability, from the bookings database
      ========================================================= */
-  const NAMES = ['Somchai K.','Emma R.','Nattaya P.','James W.','Pim S.','Oliver T.','Kanya L.','Daniel M.','Arthit C.','Sophie H.','Chen W.','Lukas B.','Ploy J.','Mark D.','Anong T.','Hiroshi N.','Sarah G.','Tom F.','Mali R.','Chris P.'];
-  const sampleCache = {}, userBookings = {};
-  const makeRef = r => 'RISE-' + Array.from({ length: 4 }, () => '23456789ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(r() * 32)]).join('');
-  function sampleBookings(key) {
-    if (sampleCache[key]) return sampleCache[key];
-    const base = [0.09, 0.05, 0.06, 0.07, 0.09, 0.15, 0.17][parseKey(key).getUTCDay()];
-    const list = [];
-    TABLES.forEach(tb => {
-      const r = rng(key + tb.id);
-      let x = OPEN + (r() < 0.5 ? 0 : 30);
-      while (x <= LAST) {
-        const peak = (x >= 17 * 60 + 30 && x <= 20 * 60 + 30) ? 1.6 : 1;
-        if (r() < base * peak) {
-          const opts = []; for (let g = 1; g <= tb.cap; g++) if (fits(tb.cap, g)) opts.push(g);
-          const g = opts[Math.floor(r() * opts.length)], d = durFor(g), online = r() < 0.72;
-          list.push({ ref: makeRef(r), table: tb.id, start: x, dur: d, guests: g, name: NAMES[Math.floor(r() * NAMES.length)], source: online ? 'online' : 'phone', deposit: online ? depositFor(g) : 0, phone: '+66 8' + Math.floor(r() * 10) + ' xxx ' + (1000 + Math.floor(r() * 9000)) });
-          x += d + 30;
-        } else x += 30;
-      }
-    });
-    return (sampleCache[key] = list);
+  const API = window.RISE_API;
+  const busy = {};
+  let MODE = 'preview', availOk = false, availAt = 0;
+  function setTables(list) {
+    if (!Array.isArray(list) || !list.length) return;
+    TABLES.splice(0, TABLES.length, ...list.map(x => ({ id: x.id, shape: x.shape, cap: x.cap, x: x.x, y: x.y })));
+    Object.keys(byId).forEach(k => { delete byId[k]; });
+    TABLES.forEach(tb => { byId[tb.id] = tb; });
   }
-  const bookingsFor = key => sampleBookings(key).concat(userBookings[key] || []);
+  async function loadAvailability() {
+    if (!API) return;
+    try {
+      const r = await API.call('rise_availability', { p_from: todayKey, p_days: 14 });
+      setTables(r.tables);
+      MODE = r.mode || 'preview';
+      Object.keys(busy).forEach(k => { delete busy[k]; });
+      (r.busy || []).forEach(b => { (busy[b.d] = busy[b.d] || []).push({ table: b.t, start: b.s, dur: b.m }); });
+      availOk = true; availAt = Date.now();
+    } catch (_) { availOk = false; }
+    renderBooking(); renderTonight(); renderMode();
+  }
+  function renderMode() { $('#preview').classList.toggle('is-off', MODE !== 'preview'); }
+  const bookingsFor = key => busy[key] || [];
   const isFree = (tid, key, start, d) => !bookingsFor(key).some(b => b.table === tid && b.start < start + d && start < b.start + b.dur);
   const slotPassed = (key, slot) => key === todayKey && slot < nowMin() + 30;
   const freeTables = (key, slot, g) => TABLES.filter(tb => fits(tb.cap, g) && isFree(tb.id, key, slot, durFor(g)));
@@ -1216,13 +1357,16 @@ thead .r-name{z-index:2;background:var(--bg-2)}
     E.pickedText.textContent = tb ? t('picked', { kind: kindOf(tb), cap: tb.cap, a: fmtTime(S.start), b: fmtTime(S.start + durFor(S.guests)) }) : t('pickHint');
   }
   function renderSummary() {
-    const dep = depositFor(S.guests);
+    const live = MODE === 'request', dep = depositFor(S.guests);
     E.sumTable.textContent = S.table ? `${kindOf(byId[S.table])} ${S.table}` : t('notChosen');
     E.sumWhen.textContent = `${dayLabel(S.key)}, ${fmtTime(S.start)}`;
     E.sumGuests.textContent = gl(S.guests);
-    E.sumDep.textContent = baht(dep);
-    E.sumNote.textContent = S.guests >= GROUP_FROM ? t('noteGroup', { g: S.guests }) : t('noteTable');
-    E.payBtn.textContent = t('payBtn', { x: baht(dep) });
+    $('#sumDepL').textContent = t('sum.dep');
+    E.sumDep.textContent = live ? t('depNone') : baht(dep);
+    E.sumNote.textContent = live ? t('noteNoDep') : S.guests >= GROUP_FROM ? t('noteGroup', { g: S.guests }) : t('noteTable');
+    if (!bookingBusy) E.payBtn.textContent = live ? t('bookBtn') : t('payBtn', { x: baht(dep) });
+    $('#payOpts').hidden = live;
+    $('#payFine').textContent = live ? t('fineReq') : t('pay.fine');
   }
   function renderBooking() {
     if (S.table && guestState(byId[S.table]) !== 'selected') S.table = null;
@@ -1288,7 +1432,7 @@ thead .r-name{z-index:2;background:var(--bg-2)}
       <div><dt>${t('dlTable')}</dt><dd>${kindOf(byId[p.table])} ${p.table}</dd></div>
       <div><dt>${t('dlWhen')}</dt><dd>${dayLabel(p.key)}, ${fmtTime(p.start)}</dd></div>
       <div><dt>${t('dlGuests')}</dt><dd>${p.guests}</dd></div>
-      <div><dt>${t('dlDep')}</dt><dd>${baht(p.deposit)}</dd></div></dl>`;
+      ${p.deposit ? `<div><dt>${t('dlDep')}</dt><dd>${baht(p.deposit)}</dd></div>` : ''}</dl>`;
   function demoQR(seed) {
     const n = 29, c = 7, r = rng(seed), q = 2, F3 = [[0,0],[n-7,0],[0,n-7]];
     const inF = (x, y) => F3.some(([fx, fy]) => x >= fx - 1 && x <= fx + 7 && y >= fy - 1 && y <= fy + 7);
@@ -1301,33 +1445,62 @@ thead .r-name{z-index:2;background:var(--bg-2)}
     const size = (n + q * 2) * c;
     return `<svg viewBox="0 0 ${size} ${size}" role="img" aria-label="Demo QR code"><rect width="${size}" height="${size}" fill="#fff"/><g fill="#0A0E20">${rects}</g><text x="${size/2}" y="${size/2 + 6}" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" font-size="17" fill="#0A0E20" letter-spacing="2">DEMO</text></svg>`;
   }
+  let bookingBusy = false;
+  const bookErr = code => t({ limit: 'eLimit', busy: 'eBusy', closed: 'eClosed', time: 'eTimeGone' }[code] || 'eOffline');
   E.form.addEventListener('submit', e => {
     e.preventDefault();
-    if (!validate()) return;
-    const method = E.form.querySelector('input[name="pay"]:checked').value;
-    pending = { key: S.key, start: S.start, guests: S.guests, table: S.table, deposit: depositFor(S.guests), method, name: F.name.value.trim(), phone: F.phone.value.trim(), email: F.email.value.trim() };
+    if (bookingBusy || !validate()) return;
+    if (!availOk) { E.formMsg.textContent = t('eOffline'); loadAvailability(); return; }
+    if (MODE !== 'preview' && MODE !== 'request') { E.formMsg.textContent = t('eClosed'); return; }
+    const method = (E.form.querySelector('input[name="pay"]:checked') || {}).value || 'card';
+    const p = { key: S.key, start: S.start, guests: S.guests, table: S.table, deposit: MODE === 'preview' ? depositFor(S.guests) : 0, method,
+      name: F.name.value.trim(), phone: F.phone.value.trim(), email: F.email.value.trim(), notes: ($('#fNotes').value || '').trim() };
+    if (MODE === 'request') { submitBooking(p, false); return; }
+    pending = p;
     openModal(method === 'promptpay'
-      ? `<h3 id="mTitle">${t('qrT', { x: baht(pending.deposit) })}</h3><p>${t('qrP')}</p><div class="qr">${demoQR(pending.key + pending.table + pending.start)}</div>${summaryDl(pending)}<button type="button" class="btn btn--primary btn--block" data-act="paid">${t('simPP')}</button><p class="fine">${t('qrFine')}</p>`
-      : `<h3 id="mTitle">${t('cardT')}</h3><p>${t('cardP')}</p>${summaryDl(pending)}<button type="button" class="btn btn--primary btn--block" data-act="paid">${t('simCard')}</button><p class="fine">${t('cardFine')}</p>`);
+      ? `<h3 id="mTitle">${t('qrT', { x: baht(p.deposit) })}</h3><p>${t('qrP')}</p><div class="qr">${demoQR(p.key + p.table + p.start)}</div>${summaryDl(p)}<button type="button" class="btn btn--primary btn--block" data-act="paid">${t('simPP')}</button><p class="fine">${t('qrFine')}</p>`
+      : `<h3 id="mTitle">${t('cardT')}</h3><p>${t('cardP')}</p>${summaryDl(p)}<button type="button" class="btn btn--primary btn--block" data-act="paid">${t('simCard')}</button><p class="fine">${t('cardFine')}</p>`);
   });
-  mBody.addEventListener('click', e => {
-    const b = e.target.closest('[data-act]'); if (!b) return;
-    if (b.dataset.act === 'done') { closeModal(); return; }
-    if (b.dataset.act !== 'paid' || !pending) return;
-    const p = pending;
-    if (!isFree(p.table, p.key, p.start, durFor(p.guests))) {
-      mBody.innerHTML = `<h3 id="mTitle">${t('goneT')}</h3><p>${t('goneP', { id: p.table })}</p><button type="button" class="btn btn--primary btn--block" data-act="done">${t('goneBtn')}</button>`;
-      S.table = null; renderAll(); return;
+  async function submitBooking(p, inModal) {
+    bookingBusy = true;
+    const btn = inModal ? mBody.querySelector('[data-act="paid"]') : E.payBtn;
+    if (btn) { btn.disabled = true; btn.textContent = t('booking'); }
+    E.formMsg.textContent = '';
+    let r;
+    try {
+      r = await API.call('rise_book', { p_day: p.key, p_start: p.start, p_guests: p.guests, p_table: p.table,
+        p_name: p.name, p_phone: p.phone, p_email: p.email, p_notes: p.notes, p_lang: lang });
+    } catch (_) { r = { ok: false, error: 'network' }; }
+    bookingBusy = false;
+    if (btn) btn.disabled = false;
+    renderSummary();
+    if (!r || !r.ok) {
+      const code = r && r.error;
+      if (code === 'taken') {
+        const html = `<h3 id="mTitle">${t('goneT')}</h3><p>${t('goneP', { id: p.table })}</p><button type="button" class="btn btn--primary btn--block" data-act="done">${t('goneBtn')}</button>`;
+        if (inModal && !modal.hidden) mBody.innerHTML = html; else openModal(html);
+        S.table = null; loadAvailability(); return;
+      }
+      if (inModal) closeModal();
+      E.formMsg.textContent = bookErr(code);
+      if (code === 'time') loadAvailability();
+      return;
     }
-    const ref = makeRef(rng(String(Date.now())));
-    (userBookings[p.key] = userBookings[p.key] || []).push({ ref, table: p.table, start: p.start, dur: durFor(p.guests), guests: p.guests, name: p.name, source: 'online', deposit: p.deposit, phone: p.phone, isNew: true });
-    mBody.innerHTML = `<div class="tick" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0A0E20" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-      <h3 id="mTitle">${t('doneT')}</h3><p>${t('refL')} <span class="ref">${ref}</span></p>${summaryDl(p)}
-      <p>${t('doneP', { x: baht(p.deposit), email: esc(p.email) })}</p>
-      <button type="button" class="btn btn--primary btn--block" data-act="done">${t('doneBtn')}</button><p class="fine">${t('doneFine')}</p>`;
+    (busy[p.key] = busy[p.key] || []).push({ table: p.table, start: p.start, dur: r.dur });
+    const test = r.status === 'test';
+    const html = `<div class="tick" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0A0E20" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h3 id="mTitle">${test ? t('doneTest') : t('doneT')}</h3><p>${t('refL')} <span class="ref">${esc(r.ref)}</span></p>${summaryDl(Object.assign({}, p, { deposit: r.deposit }))}
+      <p>${test ? t('doneTestP') : t('doneReqP', { d: dayLabel(p.key), t: fmtTime(p.start) })}</p>
+      <button type="button" class="btn btn--primary btn--block" data-act="done">${t('doneBtn')}</button>`;
+    if (inModal && !modal.hidden) mBody.innerHTML = html; else openModal(html);
     mBody.querySelector('[data-act="done"]').focus();
     S.table = null; pending = null; E.form.reset();
     renderAll();
+  }
+  mBody.addEventListener('click', e => {
+    const b = e.target.closest('[data-act]'); if (!b) return;
+    if (b.dataset.act === 'done') { closeModal(); return; }
+    if (b.dataset.act === 'paid' && pending && !bookingBusy) submitBooking(pending, true);
   });
 
   /* =========================================================
@@ -1378,25 +1551,42 @@ thead .r-name{z-index:2;background:var(--bg-2)}
      ========================================================= */
   const staff = { key: S.key, time: 19 * 60 + 30, sel: null };
   const SE = { day: $('#sDay'), stats: $('#stats'), tl: $('#timeline'), detail: $('#detail'), plan: $('#staffPlan'), status: $('#staffStatus'), time: $('#sTime'), timeOut: $('#sTimeOut'), seated: $('#seated'), seatedHead: $('#seatedHead') };
-  const seatedAt = (key, x) => bookingsFor(key).filter(b => b.start <= x && x < b.start + b.dur);
+  const staffBk = {}, staffErr = {};
+  const canStaff = () => !!(API && API.isManager());
+  const sbFor = key => staffBk[key] || [];
+  const toast = msg => { if (window.RISE && window.RISE.toast) window.RISE.toast(msg); };
+  async function loadStaffBookings(key = staff.key) {
+    if (!canStaff()) return;
+    try {
+      const r = await API.manager('rise_bookings', { p_day: key });
+      staffBk[key] = (r.bookings || []).map(b => Object.assign(b, { source: b.status === 'test' ? 'test' : b.source }));
+      staffErr[key] = null;
+    } catch (e) { staffErr[key] = e.code || 'server'; }
+    if (!$('#staff').hidden && !$('#tab-bookings').hidden && staff.key === key) renderStaff();
+  }
+  const seatedAt = (key, x) => sbFor(key).filter(b => b.start <= x && x < b.start + b.dur);
   function renderStaff() {
-    const key = staff.key, bs = bookingsFor(key);
+    if (!canStaff()) return;
+    const key = staff.key, bs = sbFor(key), ready = !!staffBk[key];
+    if (!ready && !staffErr[key]) loadStaffBookings(key);
     SE.day.textContent = (key === todayKey ? t('svToday') : '') + dayLabel(key);
-    const covers = bs.reduce((a, b) => a + b.guests, 0), deps = bs.reduce((a, b) => a + b.deposit, 0);
-    let busy = OPEN, busyN = -1;
-    for (let x = OPEN; x < CLOSE; x += STEP) { const n = seatedAt(key, x).reduce((a, b) => a + b.guests, 0); if (n > busyN) { busyN = n; busy = x; } }
-    SE.stats.innerHTML = `<div class="stat"><b>${bs.length}</b><span>${t('svBookings')}</span></div><div class="stat"><b>${covers}</b><span>${t('svGuests')}</span></div><div class="stat"><b>${baht(deps)}</b><span>${t('svDeps')}</span></div><div class="stat"><b>${fmtTime(busy)}</b><span>${t('svBusy', { n: busyN })}</span></div>`;
+    const covers = bs.reduce((a, b) => a + b.guests, 0), deps = bs.reduce((a, b) => a + (b.deposit || 0), 0);
+    let peak = OPEN, peakN = -1;
+    for (let x = OPEN; x < CLOSE; x += STEP) { const n = seatedAt(key, x).reduce((a, b) => a + b.guests, 0); if (n > peakN) { peakN = n; peak = x; } }
+    SE.stats.innerHTML = !ready
+      ? `<p class="fine" style="margin:0">${staffErr[key] ? t('svErr') : t('svLoading')}</p>`
+      : `<div class="stat"><b>${bs.length}</b><span>${t('svBookings')}</span></div><div class="stat"><b>${covers}</b><span>${t('svGuests')}</span></div><div class="stat"><b>${baht(deps)}</b><span>${t('svDeps')}</span></div><div class="stat"><b>${fmtTime(peak)}</b><span>${t('svBusy', { n: Math.max(0, peakN) })}</span></div>`;
     const span = CLOSE - OPEN, pct = m => ((m - OPEN) / span * 100).toFixed(3) + '%';
     let html = '<div class="tl-row tl-head"><div class="tl-label"></div><div class="tl-track">';
     for (let h = OPEN; h <= CLOSE; h += 60) html += `<span style="left:${pct(h)}">${fmtTime(h)}</span>`;
     html += '</div></div>';
-    const showNow = key === todayKey && nowMin() >= OPEN && nowMin() < CLOSE;
+    const nr = nowRel(), showNow = key === todayKey && nr >= OPEN && nr < CLOSE;
     TABLES.forEach(tb => {
       html += `<div class="tl-row"><div class="tl-label"><strong>${tb.id}</strong><span>${L().seats(tb.cap)}</span></div><div class="tl-track">`;
-      if (showNow) html += `<i class="tl-now" style="left:${pct(nowMin())}"></i>`;
+      if (showNow) html += `<i class="tl-now" style="left:${pct(nr)}"></i>`;
       bs.filter(b => b.table === tb.id).sort((a, b) => a.start - b.start).forEach(b => {
         const w = (Math.min(b.dur, CLOSE - b.start) / span * 100).toFixed(3) + '%';
-        html += `<button type="button" class="tl-bar tl-bar--${b.source}${b.isNew ? ' tl-bar--new' : ''}" style="left:${pct(b.start)};width:${w}" data-ref="${b.ref}" aria-pressed="${staff.sel === b.ref}" aria-label="${esc(b.name)}, ${gl(b.guests)}, ${tb.id}, ${fmtTime(b.start)}–${fmtTime(b.start + b.dur)}"><span>${esc(b.name)}</span><span>${b.guests}</span></button>`;
+        html += `<button type="button" class="tl-bar tl-bar--${b.source}" style="left:${pct(b.start)};width:${w}" data-ref="${esc(b.ref)}" aria-pressed="${staff.sel === b.ref}" aria-label="${esc(b.name)}, ${gl(b.guests)}, ${tb.id}, ${fmtTime(b.start)}–${fmtTime(b.start + b.dur)}"><span>${esc(b.name)}</span><span>${b.guests}</span></button>`;
       });
       html += '</div></div>';
     });
@@ -1404,15 +1594,23 @@ thead .r-name{z-index:2;background:var(--bg-2)}
     renderDetail(); renderStaffFloor();
   }
   function renderDetail() {
-    const b = staff.sel && bookingsFor(staff.key).find(x => x.ref === staff.sel);
+    const b = staff.sel && sbFor(staff.key).find(x => x.ref === staff.sel);
     if (!b) { SE.detail.hidden = true; return; }
-    const tb = byId[b.table]; SE.detail.hidden = false;
+    const tb = byId[b.table] || { id: b.table, shape: 'square', cap: 0 }; SE.detail.hidden = false;
+    const cover = window.RISE && window.RISE.coverFor ? window.RISE.coverFor(b.table, staff.key) : [];
+    const dep = b.status === 'test' ? t('dTest') : b.deposit ? t('dPaid', { x: baht(b.deposit) }) : b.source === 'online' ? t('dNoDep') : t('dNone');
+    const tel = String(b.phone || '').replace(/[^\d+]/g, '');
     SE.detail.innerHTML = `<h3>${esc(b.name)}, ${gl(b.guests)}</h3><dl>
-      <div><dt>${t('dTable')}</dt><dd>${kindOf(tb)} ${tb.id}</dd></div>
+      <div><dt>${t('dTable')}</dt><dd>${kindOf(tb)} ${esc(tb.id)}</dd></div>
       <div><dt>${t('dTime')}</dt><dd>${t('dTo', { a: fmtTime(b.start), b: fmtTime(b.start + b.dur) })}</dd></div>
-      <div><dt>${t('dDep')}</dt><dd>${b.deposit ? t('dPaid', { x: baht(b.deposit) }) : t('dNone')}</dd></div>
-      <div><dt>${t('dPhone')}</dt><dd>${esc(b.phone)}</dd></div>
-      <div><dt>${t('dRef')}</dt><dd>${b.ref}</dd></div></dl>`;
+      <div><dt>${t('dDep')}</dt><dd>${dep}</dd></div>
+      <div><dt>${t('dPhone')}</dt><dd>${tel ? `<a href="tel:${esc(tel)}">${esc(b.phone)}</a>` : '–'}</dd></div>
+      ${b.email ? `<div><dt>${t('dEmail')}</dt><dd>${esc(b.email)}</dd></div>` : ''}
+      ${b.notes ? `<div><dt>${t('dNotes')}</dt><dd>${esc(b.notes)}</dd></div>` : ''}
+      <div><dt>${t('dBy')}</dt><dd>${b.by === 'guest' ? t('dGuest') : esc(String(b.by || '').replace(/^staff: /, ''))}</dd></div>
+      ${cover.length ? `<div><dt>${t('dCover')}</dt><dd>${cover.map(c => c.on ? esc(c.name) : t('dCoverOff', { n: esc(c.name) })).join(', ')}</dd></div>` : ''}
+      <div><dt>${t('dRef')}</dt><dd>${esc(b.ref)}</dd></div></dl>
+      <div class="m-actions" style="margin-top:14px"><button type="button" class="btn btn--small" data-cancel="${esc(b.ref)}">${t('dCancel')}</button></div>`;
   }
   function renderStaffFloor() {
     const x = staff.time, seated = seatedAt(staff.key, x), at = Object.fromEntries(seated.map(b => [b.table, b]));
@@ -1422,7 +1620,7 @@ thead .r-name{z-index:2;background:var(--bg-2)}
     SE.status.textContent = t('svFloor', { a: seated.length, b: TABLES.length, t: fmtTime(x), g: seated.reduce((a, b) => a + b.guests, 0) });
     SE.seatedHead.textContent = t('svSeatedAt', { t: fmtTime(x) });
     SE.seated.innerHTML = seated.length
-      ? seated.sort((a, b) => a.table.localeCompare(b.table, 'en', { numeric: true })).map(b => `<li><b>${b.table}</b><span>${esc(b.name)}, ${b.guests}</span><span>${t('svTo', { t: fmtTime(b.start + b.dur) })}</span></li>`).join('')
+      ? seated.sort((a, b) => a.table.localeCompare(b.table, 'en', { numeric: true })).map(b => `<li><b>${esc(b.table)}</b><span>${esc(b.name)}, ${b.guests}</span><span>${t('svTo', { t: fmtTime(b.start + b.dur) })}</span></li>`).join('')
       : `<li class="empty">${t('svNone')}</li>`;
   }
   $('#sPrev').addEventListener('click', () => { staff.key = shiftKey(staff.key, -1); staff.sel = null; renderStaff(); });
@@ -1435,6 +1633,66 @@ thead .r-name{z-index:2;background:var(--bg-2)}
     renderDetail();
   });
   SE.plan.addEventListener('mouseover', e => { const g = e.target.closest && e.target.closest('.tb'); if (g) SE.status.textContent = g.getAttribute('aria-label'); });
+
+  // Cancel a booking
+  SE.detail.addEventListener('click', e => {
+    const c = e.target.closest('[data-cancel]'); if (!c) return;
+    const b = sbFor(staff.key).find(x => x.ref === c.dataset.cancel); if (!b) return;
+    openModal(`<h3 id="mTitle">${t('cancelT', { name: esc(b.name) })}</h3><p>${t('cancelP')}</p><p class="form-msg" id="svMsg" role="alert"></p>
+      <div class="m-actions"><button type="button" class="btn btn--primary" data-sv="cancel-ok" data-ref="${esc(b.ref)}">${t('cancelYes')}</button><button type="button" class="btn" data-act="done">${t('keep')}</button></div>`);
+  });
+  // Add a phone or walk-in booking
+  function addEditor() {
+    const times = []; for (let x = OPEN; x <= CLOSE - 30; x += 15) times.push(x);
+    const def = staff.key === todayKey ? Math.max(OPEN, Math.min(CLOSE - 30, Math.ceil(nowRel() / 15) * 15)) : 19 * 60;
+    openModal(`<h3 id="mTitle">${t('addT')}</h3><p>${t('addP', { d: dayLabel(staff.key) })}</p>
+      <div class="field-row"><div class="field"><label for="aT">${t('fTime')}</label><select id="aT">${times.map(x => `<option value="${x}"${x === def ? ' selected' : ''}>${fmtTime(x)}</option>`).join('')}</select></div>
+      <div class="field"><label for="aG">${t('fGuests')}</label><select id="aG">${Array.from({ length: 30 }, (_, i) => i + 1).map(g => `<option value="${g}"${g === 2 ? ' selected' : ''}>${g}</option>`).join('')}</select></div></div>
+      <div class="field"><label for="aTb">${t('fTable')}</label><select id="aTb"></select><span class="err" id="aTbN"></span></div>
+      <div class="field"><label for="aN">${t('fl.name')}</label><input id="aN" maxlength="80" autocomplete="off"></div>
+      <div class="field"><label for="aP">${t('dPhone')}</label><input id="aP" type="tel" inputmode="tel" maxlength="40" autocomplete="off"></div>
+      <div class="field"><label for="aNo">${t('dNotes')}</label><input id="aNo" maxlength="300" autocomplete="off"></div>
+      <div class="field"><span class="lbl">${t('fSource')}</span><div class="tchips"><label class="chip-r"><input type="radio" name="aS" value="phone" checked>${t('srcPhone')}</label><label class="chip-r"><input type="radio" name="aS" value="walkin">${t('srcWalk')}</label></div></div>
+      <p class="form-msg" id="svMsg" role="alert"></p>
+      <div class="m-actions"><button type="button" class="btn btn--primary" data-sv="add-ok">${t('addBtn')}</button></div>`);
+    addTables();
+    $('#aT').addEventListener('change', addTables); $('#aG').addEventListener('change', addTables);
+  }
+  function addTables() {
+    const x = +$('#aT').value, g = +$('#aG').value, d = durFor(g);
+    const free = TABLES.filter(tb => tb.cap >= g && !sbFor(staff.key).some(b => b.table === tb.id && b.start < x + d && x < b.start + b.dur));
+    $('#aTb').innerHTML = free.map(tb => `<option value="${tb.id}">${tb.id}, ${kindOf(tb)}, ${L().seats(tb.cap)}</option>`).join('');
+    $('#aTbN').textContent = free.length ? '' : t('noFree', { g: gl(g), t: fmtTime(x) });
+  }
+  async function addSave(btn) {
+    const name = $('#aN').value.trim();
+    if (!name) { $('#svMsg').textContent = t('eNameReq'); return; }
+    if (!$('#aTb').value) { $('#svMsg').textContent = $('#aTbN').textContent; return; }
+    btn.disabled = true;
+    let r;
+    try {
+      r = await API.manager('rise_booking_add', { p_day: staff.key, p_start: +$('#aT').value, p_guests: +$('#aG').value, p_table: $('#aTb').value,
+        p_name: name, p_phone: $('#aP').value.trim(), p_notes: $('#aNo').value.trim(), p_source: (mBody.querySelector('input[name="aS"]:checked') || {}).value || 'phone' });
+    } catch (_) { r = { ok: false }; }
+    btn.disabled = false;
+    if (!r.ok) {
+      $('#svMsg').textContent = r.error === 'taken' ? t('eTaken') : t('eSave');
+      if (r.error === 'taken') { await loadStaffBookings(staff.key); addTables(); }
+      return;
+    }
+    closeModal(); toast(t('added')); await loadStaffBookings(staff.key); loadAvailability();
+  }
+  $('#sAdd').addEventListener('click', addEditor);
+  mBody.addEventListener('click', async e => {
+    const b = e.target.closest('[data-sv]'); if (!b) return;
+    if (b.dataset.sv === 'add-ok') { addSave(b); return; }
+    if (b.dataset.sv === 'cancel-ok') {
+      b.disabled = true;
+      let r; try { r = await API.manager('rise_booking_cancel', { p_ref: b.dataset.ref }); } catch (_) { r = { ok: false }; }
+      if (!r.ok) { $('#svMsg').textContent = t('eSave'); b.disabled = false; return; }
+      closeModal(); staff.sel = null; toast(t('cancelled')); await loadStaffBookings(staff.key); loadAvailability();
+    }
+  });
 
   /* =========================================================
      Language, routing, nav
@@ -1465,7 +1723,7 @@ thead .r-name{z-index:2;background:var(--bg-2)}
     if (isStaff) {
       const n = nowMin();
       staff.time = staff.key === todayKey && n >= OPEN && n < CLOSE - 30 ? Math.floor(n / 30) * 30 : 19 * 60 + 30;
-      renderStaff(); window.scrollTo(0, 0);
+      renderStaff(); if (canStaff()) loadStaffBookings(staff.key); window.scrollTo(0, 0);
     } else if (was) {
       renderBooking();
       const target = location.hash && document.getElementById(location.hash.slice(1));
@@ -1480,12 +1738,14 @@ thead .r-name{z-index:2;background:var(--bg-2)}
   window.addEventListener('scroll', onScroll, { passive: true });
   $('#previewX').addEventListener('click', () => { pvHidden = true; onScroll(); try { sessionStorage.setItem('rise-pv', '1'); } catch (_) {} });
 
-  window.RISE = { lang: () => lang, openModal, closeModal, onLang: [] };
-  renderAll(); route(); onScroll();
+  window.RISE = { lang: () => lang, openModal, closeModal, onLang: [], tables: () => TABLES, renderStaff, loadStaffBookings, reloadAvailability: loadAvailability, nowRel };
+  renderAll(); route(); onScroll(); loadAvailability();
+  setInterval(() => { if (!$('#staff').hidden && !$('#tab-bookings').hidden && modal.hidden && canStaff()) loadStaffBookings(staff.key); }, 60000);
+  setInterval(() => { if ($('#staff').hidden && modal.hidden && Date.now() - availAt > 120000) loadAvailability(); }, 60000);
   setInterval(renderLive, 1000);
   setInterval(renderTonight, 60000);
 
-  window.__rise = { S, TABLES, depositFor, fits, freeTables, bookingsFor, isFree, staff, sunsetMin, todayKey, setLang: l => { lang = l; renderAll(); } };
+  window.__rise = { S, TABLES, busy, staffBk, depositFor, fits, freeTables, bookingsFor, isFree, staff, sunsetMin, todayKey, mode: () => MODE, setLang: l => { lang = l; renderAll(); } };
 })();
 </script>
 <script src="staff.js" defer></script>
