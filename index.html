@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Cormorant+Garamond:wght@400..700&family=Anuphan:wght@400;500;600&family=Noto+Serif+Thai:wght@400..700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/moon-1200.avif" imagesrcset="img/moon-640.avif 640w, img/moon-1200.avif 1200w" imagesizes="(max-width:900px) 66vw, 40vw" type="image/avif">
+<link rel="preload" as="image" href="img/hero-moon.avif" imagesrcset="img/hero-moon-600.avif 600w, img/hero-moon.avif 965w" imagesizes="(max-width:900px) 100vw, 60vw" type="image/avif">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":["Restaurant","BarOrPub"],"name":"RISE Rooftop","alternateName":["Rise Rooftop, Central Pattaya","RISE Rooftop by Beer Hubb","RISE Rooftop Bar & Restaurant","RISE Pattaya"],
 "description":"Rooftop bar and restaurant at Central Pattaya on Beach Road: Japanese, Thai and European fine dining, the best sunset view over Pattaya Beach, a live DJ every night and three live cabaret shows every evening, open until late.",
@@ -88,20 +88,12 @@ h1,h2,h3{margin:0}
 @media (max-width:520px){.brand small{display:none}.nav .btn--small{padding:0 13px}}
 
 /* Hero: moonrise */
-.hero{position:relative;height:max(760px,100svh);overflow:hidden;isolation:isolate;--hz:74%}
-.sky{position:absolute;left:0;right:0;top:0;height:var(--hz);overflow:hidden;background:linear-gradient(180deg,#03061A 0%,#081030 40%,#17194A 74%,#36295A 100%)}
-.stars{position:absolute;inset:0;width:100%;height:100%}
-.moon-wrap{position:absolute;left:69%;bottom:0;width:min(40vw,580px);aspect-ratio:1;transform:translate(-50%,22%);animation:moonrise 3.6s cubic-bezier(.16,.8,.24,1) .15s both}
-.moon-wrap::before{content:"";position:absolute;inset:-42%;border-radius:50%;background:radial-gradient(circle,rgba(255,176,110,.34) 0%,rgba(255,150,90,.12) 38%,transparent 62%)}
-.moon{position:relative;display:block;width:100%;height:100%;filter:drop-shadow(0 0 46px rgba(255,170,100,.38))}
-.hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:4.5%;z-index:2;opacity:.9}
-.sky::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;z-index:3;background:linear-gradient(90deg,transparent 5%,rgba(245,217,164,.5) 40%,rgba(255,226,178,.95) 69%,rgba(245,217,164,.4) 90%,transparent)}
-.sea{position:absolute;left:0;right:0;top:var(--hz);bottom:0;overflow:hidden;background:linear-gradient(180deg,#171A3E 0%,#0C1129 38%,#060918 100%)}
-.reflect{position:absolute;top:0;left:69%;width:min(26vw,380px);height:min(100%,300px);transform:translateX(-50%);
-  background:radial-gradient(ellipse 50% 72% at 50% 0,rgba(255,196,128,.62),rgba(255,150,90,.16) 55%,transparent 82%);
-  -webkit-mask-image:repeating-linear-gradient(180deg,#000 0 2px,transparent 2px 8px);mask-image:repeating-linear-gradient(180deg,#000 0 2px,transparent 2px 8px);animation:fade 3.6s ease-out .6s both}
-.boats{position:absolute;left:0;top:0;width:100%;height:150px}
-@keyframes moonrise{from{transform:translate(-50%,100%)}to{transform:translate(-50%,22%)}}
+.hero{position:relative;height:max(760px,100svh);overflow:hidden;isolation:isolate;--hz:74%;background:#060918}
+.hero-photo{position:absolute;top:0;right:0;bottom:0;width:min(60%,920px);z-index:-1;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 36%);mask-image:linear-gradient(90deg,transparent 0,#000 36%)}
+.hero-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 62%;animation:heroin 2.2s cubic-bezier(.16,.8,.24,1) both}
+.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,9,24,.6) 0%,rgba(6,9,24,0) 26%,rgba(6,9,24,0) 52%,rgba(6,9,24,.8) 84%,#060918 100%)}
+@keyframes heroin{from{opacity:0;transform:scale(1.05)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.hero-photo img{animation:none}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 
 .hero-in{position:absolute;left:0;right:0;top:0;height:var(--hz);display:flex;align-items:center;padding-top:64px;padding-bottom:70px}
@@ -135,13 +127,11 @@ html:lang(th) .hero h1{font-size:clamp(2.6rem,5.2vw,4.6rem);line-height:1.18;fon
 
 @media (max-width:1100px){.live{grid-template-columns:auto minmax(0,1fr)}.live > .btn{grid-column:1 / -1}}
 @media (max-width:900px){
-  .hero{height:auto;--skyh:min(78vw,380px)}
-  .sky{height:var(--skyh)}
-  .sea{top:var(--skyh)}
-  .moon-wrap{left:50%;width:min(66vw,320px)}
-  .hills{height:12px}
-  .reflect{left:50%;width:46vw}
-  .hero-in{position:relative;height:auto;padding:calc(var(--skyh) + 30px) 0 0}
+  .hero{height:auto;--skyh:min(118vw,600px)}
+  .hero-photo{left:0;width:auto;bottom:auto;height:var(--skyh);-webkit-mask-image:none;mask-image:none}
+  .hero-photo img{object-position:50% 70%}
+  .hero-photo::after{background:linear-gradient(180deg,rgba(6,9,24,.78) 0%,rgba(6,9,24,.25) 14%,rgba(6,9,24,0) 26%,rgba(6,9,24,0) 58%,#060918 100%)}
+  .hero-in{position:relative;height:auto;padding:calc(var(--skyh) - 84px) 0 0}
   .live-wrap{position:relative;top:auto;padding:28px 0 56px}
   .live{grid-template-columns:1fr;gap:16px;padding:18px}
   .live-clock{border-right:0;padding-right:0;border-bottom:1px solid var(--line);padding-bottom:14px}
@@ -579,14 +569,7 @@ thead .r-name{z-index:2;background:var(--bg-2)}
 <div id="site">
 <main id="main">
   <section class="hero" id="top" aria-label="RISE Rooftop">
-    <div class="sky" aria-hidden="true">
-      <svg class="stars" id="stars" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice"></svg>
-      <div class="moon-wrap">
-        <img class="moon" src="img/moon-1200.avif" srcset="img/moon-640.avif 640w, img/moon-1200.avif 1200w" sizes="(max-width:900px) 66vw, 40vw" width="1200" height="1200" fetchpriority="high" decoding="async" alt="">
-      </div>
-      <svg class="hills" viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0 60V34C70 26 130 18 210 22s130-14 210-8 140 22 210 26 120 10 190 12l820 4v30z" fill="#080B20"/></svg>
-    </div>
-    <div class="sea" aria-hidden="true"><div class="reflect"></div><svg class="boats" id="boats" viewBox="0 0 1000 300" preserveAspectRatio="xMidYMin slice"></svg></div>
+    <div class="hero-photo"><img src="img/hero-moon.avif" srcset="img/hero-moon-600.avif 600w, img/hero-moon.avif 965w" sizes="(max-width:900px) 100vw, 60vw" width="965" height="1104" fetchpriority="high" decoding="async" alt="The glowing RISE moon above the rooftop bar at dusk, Central Pattaya"></div>
 
     <div class="hero-in">
       <div class="wrap" style="width:100%">
@@ -736,7 +719,7 @@ thead .r-name{z-index:2;background:var(--bg-2)}
     <div class="wrap">
       <div class="head"><h2 class="h2" data-i18n="visit.h">Find us</h2><p data-i18n="visit.p">On the rooftop at Central Pattaya on Beach Road, next to Hilton Pattaya, overlooking the beach and the bay.</p></div>
       <div class="visit-grid">
-        <figure class="vphoto"><img src="img/hilton.avif" width="1200" height="961" loading="lazy" decoding="async" alt="The RISE deck at dusk with Hilton Pattaya and Central Pattaya lit up behind"><figcaption class="cap" data-i18n="ph.hilton">Central Pattaya, by Hilton</figcaption></figure>
+        <figure class="vphoto"><img src="img/beach-road.avif" width="1000" height="1067" loading="lazy" decoding="async" alt="The RISE building at night on Pattaya Beach Road, with the rooftop lounge glowing red and gold above the bay" style="object-position:50% 35%"><figcaption class="cap" data-i18n="ph.hilton">RISE on Beach Road, Central Pattaya</figcaption></figure>
         <div class="vcard">
           <h3 data-i18n="v.addr">Address</h3>
           <p data-i18n-html="v.addrv">RISE Rooftop<br>2nd floor, Central Shopping Mall<br>333, 99 Moo 9, Pattaya Beach Road<br>Pattaya City, Bang Lamung, Chon Buri 20150</p>
@@ -867,15 +850,18 @@ thead .r-name{z-index:2;background:var(--bg-2)}
     { img: 'img/thai.avif', w: 900, h: 706, en: 'Thai', th: 'อาหารไทย',
       den: 'Proper Thai heat, with a rooftop view.', dth: 'แซ่บแบบไทย ๆ ในบรรยากาศรูฟท็อปสุดหรู',
       items: [['Spicy prawn and seafood salad', 'ยำกุ้งและทะเลรสแซ่บ'], ['More Thai favourites on the night', 'และเมนูไทยอีกมากมายที่ร้าน']] },
-    { img: 'img/grill.avif', w: 849, h: 900, en: 'Grill & European', th: 'สเต๊กและอาหารยุโรป',
-      den: 'Signature dishes and premium drinks.', dth: 'เมนูซิกเนเจอร์และเครื่องดื่มพรีเมียม',
-      items: [['Pork chop, Thai green peppercorn sauce', 'พอร์คชอปซอสพริกไทยอ่อน'], ['Signature cocktails and premium drinks', 'ค็อกเทลซิกเนเจอร์และเครื่องดื่มพรีเมียม']] },
+    { img: 'img/pizza.avif', w: 900, h: 919, en: 'Pizza & European', th: 'พิซซ่าและอาหารยุโรป',
+      den: 'Fresh pizzas, European plates and premium drinks.', dth: 'พิซซ่าร้อน ๆ อาหารยุโรป และเครื่องดื่มพรีเมียม',
+      items: [['Margherita with fresh basil', 'พิซซ่ามาร์เกริต้าใบโหระพาสด'], ['Parma ham and rocket', 'พิซซ่าพาร์มาแฮมและร็อกเก็ต'], ['Mushroom', 'พิซซ่าเห็ด'], ['Pork chop, Thai green peppercorn sauce', 'พอร์คชอปซอสพริกไทยอ่อน'], ['Signature cocktails and premium drinks', 'ค็อกเทลซิกเนเจอร์และเครื่องดื่มพรีเมียม']] },
   ];
   const PHOTOS = [
     { src: 'img/dusk.avif', w: 961, h: 1100, en: 'Saxophone on the deck at dusk', th: 'แซกโซโฟนบนดาดฟ้ายามพลบค่ำ', alt: 'A saxophonist playing between the tables on the deck at dusk, with boats lit up on the bay', pos: '50% 60%' },
+    { src: 'img/fireworks-rail.avif', w: 1000, h: 1108, en: 'Front-row fireworks over Pattaya Bay', th: 'ชมพลุเหนืออ่าวพัทยาแบบแถวหน้า', alt: 'Guests at the rooftop rail watching gold fireworks burst over Pattaya Bay', pos: '50% 40%' },
     { src: 'img/dancers.avif', w: 886, h: 1000, en: 'Live cabaret shows every evening', th: 'คาบาเรต์โชว์สดทุกค่ำคืน', alt: 'Dancers performing in front of the gold DJ booth at night' },
+    { src: 'img/sunset-deck.avif', w: 1000, h: 847, en: 'Sunset tables on the deck', th: 'โต๊ะชมพระอาทิตย์ตกบนดาดฟ้า', alt: 'Diners on the RISE deck as the sun sets over Pattaya Bay and the boats', pos: '50% 60%' },
     { src: 'img/sign.avif', w: 1100, h: 989, en: 'The way up', th: 'ทางขึ้นสู่ RISE', alt: 'The lit RISE sign under a rippled mirror ceiling at the entrance', pos: '60% 50%' },
     { src: 'img/performers.avif', w: 1100, h: 988, en: 'The indoor bar, under the gold ceiling', th: 'บาร์ด้านใน ใต้เพดานสีทอง', alt: 'Performers in pink posing at the indoor bar with red velvet stools and a rippled gold ceiling', pos: '50% 70%' },
+    { src: 'img/fireworks-lounge.avif', w: 1000, h: 1021, en: 'Fireworks above the lounge', th: 'พลุเหนือโซนเลานจ์', alt: 'A purple and gold firework bursting above the RISE lounge and its glowing gold walls', pos: '50% 45%' },
     { src: 'img/prawn.avif', w: 709, h: 800, en: 'Tiger prawn kushiyaki', th: 'คุชิยากิกุ้งลายเสือ', alt: 'Three tiger prawn skewers on a small charcoal grill' },
     { src: 'img/scallop.avif', w: 710, h: 800, en: 'Scallop and leek skewers', th: 'ไม้เสียบหอยเชลล์กับต้นหอมญี่ปุ่น', alt: 'Scallop, tomato and leek skewers on a small charcoal grill' },
   ];
@@ -952,7 +938,7 @@ thead .r-name{z-index:2;background:var(--bg-2)}
       h1a: 'Dine above', h1b: 'Pattaya.',
       lede: 'RISE Rooftop by Beer Hubb, on Beach Road at Central Pattaya. Japanese, Thai and European dinner with the best sunset view over the beach, a live DJ and cabaret shows every night, open until late. Book your table in under a minute.',
       'live.title': 'Tonight at RISE', 'live.status': 'Status', 'live.sunset': 'Sunset',
-      'ph.sunset': 'Sunset over Pattaya Bay', 'ph.moon': 'The moon bar', 'ph.dj': 'Live DJ from sunset', 'ph.hilton': 'Central Pattaya, by Hilton',
+      'ph.sunset': 'Sunset over Pattaya Bay', 'ph.moon': 'The moon bar', 'ph.dj': 'Live DJ from sunset', 'ph.hilton': 'RISE on Beach Road, Central Pattaya',
       'story.h': 'A rooftop bar and restaurant above Central Pattaya Beach, from the team behind Beer Hubb.',
       'story.p1': 'RISE sits on the rooftop at Central Pattaya on Beach Road, with the best view over the beach and the bay. Come for sunset with a saxophone and a live DJ, stay for dinner from our Japanese, Thai and European fine dining kitchen, and catch three live cabaret shows every evening. We\'re open until late, 00:30 every night.',
       'story.p2': 'Book ahead and choose exactly where you sit: by the sea-view rail, on a lounge sofa, or close to the moon bar.',
@@ -1066,7 +1052,7 @@ thead .r-name{z-index:2;background:var(--bg-2)}
       h1a: 'มื้อค่ำ', h1b: 'เหนือเมืองพัทยา',
       lede: 'RISE Rooftop by Beer Hubb ริมถนนเลียบชายหาด ที่เซ็นทรัล พัทยา อาหารญี่ปุ่น ไทย และยุโรป พร้อมวิวพระอาทิตย์ตกริมทะเลที่สวยที่สุด ดีเจสดและคาบาเรต์โชว์ทุกคืน เปิดถึงดึก จองโต๊ะได้ในไม่ถึงนาที',
       'live.title': 'คืนนี้ที่ RISE', 'live.status': 'สถานะ', 'live.sunset': 'พระอาทิตย์ตก',
-      'ph.sunset': 'พระอาทิตย์ตกเหนืออ่าวพัทยา', 'ph.moon': 'มูนบาร์', 'ph.dj': 'ดีเจสดตั้งแต่พระอาทิตย์ตก', 'ph.hilton': 'เซ็นทรัล พัทยา ติดโรงแรมฮิลตัน',
+      'ph.sunset': 'พระอาทิตย์ตกเหนืออ่าวพัทยา', 'ph.moon': 'มูนบาร์', 'ph.dj': 'ดีเจสดตั้งแต่พระอาทิตย์ตก', 'ph.hilton': 'RISE ริมถนนเลียบชายหาด เซ็นทรัล พัทยา',
       'story.h': 'รูฟท็อปบาร์และร้านอาหารเหนือหาดเซ็นทรัล พัทยา จากทีมงานเบียร์ ฮับ',
       'story.p1': 'RISE ตั้งอยู่บนรูฟท็อปเซ็นทรัล พัทยา ริมถนนเลียบชายหาด พร้อมวิวที่สวยที่สุดของหาดและอ่าวพัทยา มาชมพระอาทิตย์ตกพร้อมเสียงแซกโซโฟนและดีเจสด แล้วอยู่ต่อกับมื้อค่ำไฟน์ไดนิ่งสไตล์ญี่ปุ่น ไทย และยุโรป พร้อมคาบาเรต์โชว์สดสามรอบทุกค่ำคืน เปิดถึงดึก 00:30 น. ทุกคืน',
       'story.p2': 'จองล่วงหน้าแล้วเลือกที่นั่งได้เอง ริมราววิวทะเล บนโซฟาเลานจ์ หรือใกล้มูนบาร์',
@@ -1180,17 +1166,6 @@ thead .r-name{z-index:2;background:var(--bg-2)}
     return 720 - 4 * (lon - ha) - eq + 420;
   }
 
-  /* =========================================================
-     Hero scenery: stars and boat lights
-     ========================================================= */
-  (function scenery() {
-    const r = rng('rise-sky'); let s = '';
-    for (let i = 0; i < 90; i++) { const y = r() * 520; s += `<circle cx="${(r() * 1000).toFixed(1)}" cy="${y.toFixed(1)}" r="${(0.5 + r() * 1.2).toFixed(2)}" fill="#fff" opacity="${(0.15 + r() * 0.6 * (1 - y / 700)).toFixed(2)}"/>`; }
-    $('#stars').innerHTML = s;
-    const b = rng('rise-boats'); let o = '';
-    for (let i = 0; i < 34; i++) { const y = 6 + Math.pow(b(), 1.8) * 90; o += `<circle cx="${(b() * 1000).toFixed(1)}" cy="${y.toFixed(1)}" r="${(0.6 + y / 90).toFixed(2)}" fill="${b() < 0.7 ? '#FFE2B0' : '#BFD2FF'}" opacity="${(0.35 + b() * 0.5).toFixed(2)}"/>`; }
-    $('#boats').innerHTML = o;
-  })();
 
   /* =========================================================
      Live availability, from the bookings database

@@ -12,8 +12,9 @@
  *  4. Deploy > New deployment > Select type: Web app.
  *       Execute as: Me.   Who has access: Anyone.
  *     Click Deploy and allow the permissions it asks for.
- *  5. Copy the Web app URL. In staff.js set SHEET_URL to that URL and
- *     SHEET_KEY to the same word as SHARED_KEY. Push to GitHub.
+ *  5. Copy the Web app URL. Set it as sheet_url, and the same word as
+ *     SHARED_KEY as sheet_key, in the rise.settings table (Supabase).
+ *     The database then sends every clock-in and clock-out here itself.
  *  6. Share the Google Sheet with Garry (and the accountant) as you would any sheet.
  */
 
