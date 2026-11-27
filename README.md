@@ -29,7 +29,7 @@ No build step. Vercel serves the files as they are.
 
 ## Status
 
-Phase 1 (now): front end. Bookings use sample data and payments run in demo mode. Opening hours and table layout are samples.
+Phase 1 (now): front end. Bookings use sample data and payments run in demo mode. Hours (16:00 to 00:30 daily), address and phone match the Google Maps listing; the table layout is still a sample.
 
 Phase 2: live bookings.
 
