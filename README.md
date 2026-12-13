@@ -1,55 +1,35 @@
 # RISE Rooftop by Beer Hubb
 
-Website for RISE Rooftop at Central Pattaya: photo hero (the RISE moon), live "tonight" panel, menu, photo gallery, online table booking with a live floor plan, FAQ, and a staff area with bookings, rota, clock-in, hours, team and settings. English and Thai.
+Website for RISE Rooftop at Central Pattaya: photo hero (the RISE moon), live "tonight" panel (open status and today's sunset), menu, booking by phone and Instagram, photo gallery, opening hours, map and FAQ. English and Thai.
 
-Live: https://rise.aiengineered.co.uk (Vercel project `rise-pattaya`, auto-deploys from `main`)
+Live: https://rise.aiengineered.co.uk (Vercel project `rise-pattaya`, auto-deploys from `main`; `rise-pattaya.vercel.app` redirects there)
 
 Built by AiEngineered.
 
+## Front end only (December 2026)
+
+`main` is a front-end-only site, the same set-up as Beer Hubb 2: no database, no online bookings, no staff area. Guests book by calling 092 070 0006 or messaging @rise.pattaya on Instagram.
+
+The full system (online table booking with a live floor plan, deposits, staff bookings view, rota, PIN clock-in, hours with Google Sheet sync) is kept on the `full-system` branch, with its Supabase migrations and the Google Sheet script, ready to bring back.
+
 ## What's here
 
-- `index.html`: the public site in one page (markup, styles and script). English and Thai text live in the `T` object in the script.
-  - `MENU` and `PHOTOS` near the top of the script: menu cards and the "Nights at RISE" gallery.
-- `api.js`: connection to the database (Supabase project `rise-pattaya`, Singapore).
-- `staff.js`: staff area, linked as "Staff sign-in" from the preview banner and "Staff" in the footer.
-  - `#staff` bookings timeline and floor plan, add phone or walk-in bookings, cancel bookings
-  - `#staff-rota` weekly rota, `#staff-clock` clock in and out with a PIN, `#staff-hours` paid hours, fixes, CSV
-  - `#staff-team` people, roles, the tables each person looks after, PINs
-  - `#staff-settings` online booking mode, clock-in tablet, manager logins, Google Sheet status, password
-- `supabase/migrations/`: the database (tables in a private `rise` schema, RLS on, site access only through `rise_*` functions).
-- `tools/google-sheets-timesheet.gs`: the Google Sheet script for the timesheet.
+- `index.html`: the whole site in one page (markup, styles and script).
+  - `MENU`, `PHOTOS` and `FAQ` near the top of the script, with English and Thai text in the `T` object.
+  - The English menu, gallery and FAQ are also written out in the HTML, so search engines and AI crawlers read them without running JavaScript. Change both together. The FAQ also appears in the `FAQPage` structured data in the `<head>`.
+- `llms.txt`: plain-text facts about RISE for AI assistants.
+- `sitemap.xml`, `robots.txt`: for Google and Bing.
 - `img/`: photos (AVIF, from @rise.pattaya), `og.jpg` link preview, `icon-180.png`.
 
 No build step. Vercel serves the files as they are.
 
-## How it works
+## Search (SEO and AEO)
 
-- Guests see live availability and book a table. A database rule stops two bookings overlapping on one table.
-- Online booking mode (Settings): **Preview** saves bookings as tests (striped in the staff timeline, no table held). **Live, no deposit** takes real bookings. Switching to live clears the test bookings.
-- Managers sign in with email and password (temporary password on first sign-in, then their own). 8 wrong tries locks the account for 15 minutes.
-- The bar tablet: a manager signs in on it and taps "Use this device as the clock-in tablet". It then only shows clock-in and stays signed in for a year. "Sign out all tablets" revokes it.
-- Staff clock in with their name and a 4-digit PIN, checked on the server. 5 wrong PINs locks that person for 5 minutes. PINs are shown once when set.
-- Hours rules: 60-minute unpaid break on shifts over 5 hours, flags over 8 hours a day and 48 a week (Thai Labour Protection Act), late after 10 minutes.
-
-## Deposit rules (for when Stripe is connected)
-
-- Up to 6 guests: ฿500 per table
-- 7 or more guests: ฿500 per guest
-- Comes off the bill on the night; refunded in full if cancelled 24+ hours ahead
-
-## Still to do
-
-- Stripe (RISE's own Thailand account): Checkout with cards and PromptPay, webhook to confirm paid bookings, confirmation emails
-- Real floor plan (table numbers, seats, positions) to replace the sample layout in `rise.dining_tables`
-- Google Sheet: set `sheet_url` and `sheet_key` in `rise.settings` once the sheet's web app is deployed
-
-## Timesheet to Google Sheets
-
-The database sends every clock-in, clock-out and manager fix to the sheet itself, so the key never appears in the website code.
-
-1. In the RISE Google account, create a Google Sheet "RISE Timesheet", open Extensions > Apps Script, paste `tools/google-sheets-timesheet.gs` and set `SHARED_KEY`.
-2. Deploy > New deployment > Web app (Execute as: Me, Who has access: Anyone). Copy the URL.
-3. Set `sheet_url` and `sheet_key` in `rise.settings` (Supabase SQL editor).
+- Title, description and copy cover the searches Garry asked for: rooftop, sunset, Japanese, Thai, European, Central Pattaya, Beach Road, beach, DJ, live shows, cabaret shows, dinner, best view, fine dining, open until late.
+- Structured data: `Restaurant` + `BarOrPub` (address, phone, hours, cuisines, menu, reservations) and `FAQPage`.
+- Google Search Console: submit `https://rise.aiengineered.co.uk/sitemap.xml` and request indexing for the home page.
+- Bing Webmaster Tools (feeds ChatGPT search and Copilot): import the site from Search Console and submit the sitemap.
+- Google Business Profile for "Rise Rooftop, Central Pattaya": set the website to `https://rise.aiengineered.co.uk/` (needs owner or manager access).
 
 ## Domain
 
